@@ -1,69 +1,58 @@
 # Student Information System (SIS)
 
-A static Student Information System built with **HTML5, CSS3, Bootstrap 5, and JavaScript**, hosted on **GitHub Pages** (100% free, no credit card required) for the Cloud Computing assignment.
+Ye ek simple Student Information System hai jo HTML, CSS, Bootstrap aur JavaScript use karke banaya hai. Isay GitHub Pages par host kiya gaya hai Cloud Computing assignment ke liye.
 
-## 🚀 Features
+## Features
 
-- Student Registration & Login (simulated)
-- View all students (Read)
-- Add new student (Create)
-- Edit/Delete student (Update/Delete)
-- Course & grade management per student
-- Responsive UI with Bootstrap 5
-- Data stored in browser localStorage (demo)
-- 100% free hosting on GitHub Pages
+- Student registration aur login
+- Students ki list dekhna (Read)
+- Naya student add karna (Create)
+- Student edit/delete karna (Update/Delete)
+- Course aur grade management
+- Bootstrap 5 se responsive design
+- Data browser ke localStorage mein save hota hai
 
-## 🛠 Tech Stack
+## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | HTML5, CSS3, Bootstrap 5, Font Awesome |
-| Logic | Vanilla JavaScript (localStorage) |
-| Hosting | GitHub Pages (Free) |
-| Source Code | GitHub |
+- Frontend: HTML5, CSS3, Bootstrap 5
+- Logic: JavaScript
+- Hosting: GitHub Pages (Free)
 
-## 📁 Project Structure
+## File Structure
 
 ```
 student-info-system/
-├── index.html              # Dashboard / Home
-├── students.html           # View all students (CRUD)
-├── add-student.html        # Add new student
-├── courses.html            # Courses & grades management
-├── login.html              # Student login (simulated)
-├── register.html           # Student registration (simulated)
-├── css/
-│   └── style.css           # Custom CSS
-├── js/
-│   └── app.js              # Application logic (localStorage CRUD)
+├── index.html        # Dashboard
+├── students.html     # Students list
+├── add-student.html  # Add student
+├── courses.html      # Courses & grades
+├── login.html        # Login
+├── register.html     # Registration
+├── css/style.css     # CSS
+├── js/app.js         # JavaScript
 ├── README.md
-└── deploy-guide.md         # GitHub Pages deployment guide
+└── deploy-guide.md
 ```
 
-## 🌐 Live Demo
+## Kaise Chalayein
 
-Hosted on GitHub Pages: https://muzzammil218.github.io/student-info-system/
-
-## 🏃 Running Locally
-
-Just open any HTML file in your browser:
+Bas kisi bhi HTML file ko browser mein kholein:
 
 ```bash
 cd student-info-system
-# Open index.html in your browser
+# index.html kholein browser mein
 ```
 
-Or use a local server:
+Ya local server use karein:
 
 ```bash
-# Python
 python -m http.server 8000
-# Then open: http://localhost:8000
+# Phir http://localhost:8000 kholein
 ```
 
-## 📄 Assignment Submission
+## Submission
 
-- **Source Code:** GitHub repository link
-- **Live URL:** GitHub Pages URL (e.g. https://muzzammil218.github.io/student-info-system/)
-- **Screenshots:** GitHub Pages settings + running website
-- **Documentation:** README.md + deploy-guide.md
+- Source Code: GitHub repo link
+- Live URL: GitHub Pages link
+- Screenshots: Website ke screenshots
+- Documentation: README + deploy-guide

@@ -1,72 +1,37 @@
-# Deployment Guide — GitHub Pages (100% Free)
+# GitHub Pages Deployment Guide
 
-Deploy your static Student Information System on GitHub Pages. **No credit card required.**
+Ye guide GitHub Pages par website deploy karne ke liye hai. Koi credit card nahi chahiye.
 
-## Prerequisites
-
-1. GitHub account — [signup](https://github.com/signup)
-2. This project code in a GitHub repository
-
-## Step 1: Push Code to GitHub
+## Step 1: GitHub par code upload karein
 
 ```bash
-# Initialize git (if not already done)
 git init
-
-# Add all files
 git add .
-
-# Commit
-git commit -m "Initial commit: Static Student Information System"
-
-# Create repo on GitHub, then add remote and push
+git commit -m "Initial commit"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/student-info-system.git
 git push -u origin main
 ```
 
-## Step 2: Enable GitHub Pages
+## Step 2: GitHub Pages on karein
 
-1. Go to your repository on GitHub: `https://github.com/YOUR_USERNAME/student-info-system`
-2. Click **Settings** tab
-3. In the left sidebar, click **Pages**
-4. Under "Build and deployment" → "Source", select **Deploy from a branch**
-5. Under "Branch", select **`main`** and folder **`/ (root)`**
-6. Click **Save**
+1. Repo par jaiye: `https://github.com/YOUR_USERNAME/student-info-system`
+2. Settings tab par click karein
+3. Left sidebar mein Pages par click karein
+4. Source mein "Deploy from a branch" select karein
+5. Branch: `main`, Folder: `/ (root)`
+6. Save click karein
 
-## Step 3: Access Your Live Site
+## Step 3: Live site dekhein
 
-Wait 1-2 minutes, then visit:
+1-2 minute baad yeh link kholey:
 `https://YOUR_USERNAME.github.io/student-info-system/`
 
-Your site will appear with a green checkmark in the Pages section once deployed.
+Green checkmark aa jayega jab site deploy ho jayegi.
 
-## ✅ Features Tested on GitHub Pages
+## Notes
 
-| Feature | Status |
-|---------|--------|
-| Student registration | ✅ Works (localStorage) |
-| Student login | ✅ Works (simulated) |
-| View all students | ✅ Works |
-| Add new student | ✅ Works |
-| Edit/Delete student | ✅ Works |
-| Courses & grades | ✅ Works |
-| Responsive design | ✅ Works |
-| HTTPS (SSL) | ✅ Automatic |
-
-## ⚠️ Important Notes
-
-| Item | Detail |
-|------|--------|
-| **Cost** | 100% free (public repos) |
-| **Credit Card** | Not required |
-| **Database** | Browser localStorage (demo data resets on clear) |
-| **Backend** | None (static site) |
-| **Custom Domain** | Supported (optional, free) |
-
-## 🔄 Alternative: If you need a real backend
-
-For a real database-backed app on free tier:
-- **PythonAnywhere** (free tier, Flask/Django)
-- **Railway.app** (free trial)
-- **Render** (requires credit card for free tier now)
+- Free hai (public repo ke liye)
+- Credit card nahi chahiye
+- Data localStorage mein save hota hai
+- Custom domain optional hai
