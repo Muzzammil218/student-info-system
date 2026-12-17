@@ -12,7 +12,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <i class="fas fa-graduation-cap me-2"></i>SIS Cloud
+                <i class="fas fa-graduation-cap me-2"></i>SIS
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -20,7 +20,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Dashboard</a>
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active" href="students.html"><i class="fas fa-users me-1"></i>Students</a>
@@ -43,19 +43,19 @@
             <div class="col-md-8 col-lg-6">
                 <div class="card shadow">
                     <div class="card-header bg-primary text-white">
-                        <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Add New Student</h4>
+                        <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Naya Student</h4>
                     </div>
                     <div class="card-body">
                         <div id="alert-container"></div>
                         <form id="student-form">
                             <div class="row g-3">
                                 <div class="col-12">
-                                    <label class="form-label">Full Name</label>
-                                    <input type="text" name="name" class="form-control" placeholder="Enter full name" required>
+                                    <label class="form-label">Naam</label>
+                                    <input type="text" name="name" class="form-control" placeholder="Poora naam likhein" required>
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label">Email Address</label>
-                                    <input type="email" name="email" class="form-control" placeholder="example@email.com" required>
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" placeholder="abc@email.com" required>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label">Roll Number</label>
@@ -75,12 +75,12 @@
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label">Address</label>
-                                    <textarea name="address" class="form-control" rows="3" placeholder="Enter your address"></textarea>
+                                    <textarea name="address" class="form-control" rows="3" placeholder="Apna address likhein"></textarea>
                                 </div>
                             </div>
                             <div class="d-flex gap-2 mt-4">
                                 <button type="submit" class="btn btn-primary flex-fill">
-                                    <i class="fas fa-save me-2"></i>Add Student
+                                    <i class="fas fa-save me-2"></i>Save
                                 </button>
                                 <a href="students.html" class="btn btn-outline-secondary flex-fill">Cancel</a>
                             </div>
@@ -93,7 +93,7 @@
 
     <footer class="bg-dark text-white text-center py-4 mt-5">
         <div class="container">
-            <p class="mb-0">&copy; 2026 Student Information System - Cloud Computing Assignment</p>
+            <p class="mb-0">&copy; 2026 SIS</p>
         </div>
     </footer>
 
@@ -101,14 +101,14 @@
     <script src="js/app.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const form = document.getElementById('student-form');
-            const container = document.getElementById('alert-container');
+            var form = document.getElementById('student-form');
+            var container = document.getElementById('alert-container');
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
 
-                const formData = new FormData(form);
-                const student = {
+                var formData = new FormData(form);
+                var student = {
                     id: Date.now(),
                     name: formData.get('name'),
                     email: formData.get('email'),
@@ -120,23 +120,23 @@
                     created_at: new Date().toISOString()
                 };
 
-                const students = JSON.parse(localStorage.getItem('sis_students') || '[]');
-                const duplicate = students.find(s =>
-                    s.roll_no === student.roll_no || s.email === student.email
-                );
+                var students = JSON.parse(localStorage.getItem('sis_students') || '[]');
+                var duplicate = students.find(function(s) {
+                    return s.roll_no === student.roll_no || s.email === student.email;
+                });
 
                 if (duplicate) {
-                    container.innerHTML = '<div class="alert alert-danger alert-dismissible fade show"><i class="fas fa-exclamation-circle me-2"></i>Email or roll number already exists.<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+                    container.innerHTML = '<div class="alert alert-danger alert-dismissible fade show"><i class="fas fa-exclamation-circle me-2"></i>Email ya roll number pehle se maujood hai.<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
                     return;
                 }
 
                 students.push(student);
                 localStorage.setItem('sis_students', JSON.stringify(students));
 
-                container.innerHTML = '<div class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i>Student added successfully!<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+                container.innerHTML = '<div class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i>Student add ho gaya!<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
                 form.reset();
 
-                setTimeout(() => {
+                setTimeout(function() {
                     window.location.href = 'students.html';
                 }, 1000);
             });
