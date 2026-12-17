@@ -1,5 +1,5 @@
 // Student Information System - JS
-// Data save hota hai browser ke localStorage mein
+// Data saves in browser localStorage
 
 function renderStudents() {
     var students = JSON.parse(localStorage.getItem('sis_students') || '[]');
@@ -10,7 +10,7 @@ function renderStudents() {
     tbody.innerHTML = '';
 
     if (students.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Koi record nahi mila. <a href="add-student.html">Pehla student add karein</a>.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">No records found. <a href="add-student.html">Add your first student</a>.</td></tr>';
         return;
     }
 
@@ -41,7 +41,7 @@ function renderCourses() {
     tbody.innerHTML = '';
 
     if (courses.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Koi course record nahi hai.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No course records found.</td></tr>';
         return;
     }
 
@@ -64,7 +64,7 @@ function populateStudentSelect() {
     if (!select) return;
 
     var students = JSON.parse(localStorage.getItem('sis_students') || '[]');
-    select.innerHTML = '<option value="">-- Student select karein --</option>';
+    select.innerHTML = '<option value="">-- Select Student --</option>';
 
     students.forEach(function(s) {
         var option = document.createElement('option');
@@ -91,7 +91,7 @@ function updateStats() {
 }
 
 window.deleteStudent = function(id) {
-    if (!confirm('Kya vapis ye student delete karna chahte ho?')) return;
+    if (!confirm('Are you sure you want to delete this student?')) return;
 
     var students = JSON.parse(localStorage.getItem('sis_students') || '[]');
     students = students.filter(function(s) { return s.id !== id; });
@@ -110,12 +110,12 @@ window.editStudent = function(id) {
     var students = JSON.parse(localStorage.getItem('sis_students') || '[]');
     var student = students.find(function(s) { return s.id === id; });
     if (student) {
-        alert('Edit:\nNaam: ' + student.name + '\nEmail: ' + student.email + '\nRoll No: ' + student.roll_no + '\n\nAdd Student page se update karein.');
+        alert('Edit:\nName: ' + student.name + '\nEmail: ' + student.email + '\nRoll No: ' + student.roll_no + '\n\nGo to Add Student page to update.');
     }
 };
 
 window.deleteCourse = function(id) {
-    if (!confirm('Course record delete karna hai?')) return;
+    if (!confirm('Delete this course record?')) return;
 
     var courses = JSON.parse(localStorage.getItem('sis_courses') || '[]');
     courses = courses.filter(function(c) { return c.id !== id; });
