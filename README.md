@@ -1,16 +1,16 @@
 # Student Information System (SIS)
 
-Ye ek simple Student Information System hai jo HTML, CSS, Bootstrap aur JavaScript use karke banaya hai. Isay GitHub Pages par host kiya gaya hai Cloud Computing assignment ke liye.
+A simple Student Information System built with HTML, CSS, Bootstrap, and JavaScript. Hosted on GitHub Pages for the Cloud Computing assignment.
 
 ## Features
 
-- Student registration aur login
-- Students ki list dekhna (Read)
-- Naya student add karna (Create)
-- Student edit/delete karna (Update/Delete)
-- Course aur grade management
-- Bootstrap 5 se responsive design
-- Data browser ke localStorage mein save hota hai
+- Student registration and login
+- View all students (Read)
+- Add new student (Create)
+- Edit/Delete student (Update/Delete)
+- Course and grade management
+- Responsive UI with Bootstrap 5
+- Data stored in browser localStorage
 
 ## Tech Stack
 
@@ -28,31 +28,31 @@ student-info-system/
 ├── courses.html      # Courses & grades
 ├── login.html        # Login
 ├── register.html     # Registration
-├── css/style.css     # CSS
+├── css/style.css     # Custom CSS
 ├── js/app.js         # JavaScript
 ├── README.md
 └── deploy-guide.md
 ```
 
-## Kaise Chalayein
+## How to Run
 
-Bas kisi bhi HTML file ko browser mein kholein:
+Open any HTML file in your browser:
 
 ```bash
 cd student-info-system
-# index.html kholein browser mein
+# Open index.html in your browser
 ```
 
-Ya local server use karein:
+Or use a local server:
 
 ```bash
 python -m http.server 8000
-# Phir http://localhost:8000 kholein
+# Then open http://localhost:8000
 ```
 
-## Submission
+## Assignment Submission
 
-- Source Code: GitHub repo link
-- Live URL: GitHub Pages link
-- Screenshots: Website ke screenshots
-- Documentation: README + deploy-guide
+- Source Code: GitHub repository link
+- Live URL: GitHub Pages URL
+- Screenshots: Website screenshots
+- Documentation: README.md + deploy-guide.md

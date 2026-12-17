@@ -1,8 +1,8 @@
 # GitHub Pages Deployment Guide
 
-Ye guide GitHub Pages par website deploy karne ke liye hai. Koi credit card nahi chahiye.
+Deploy your static Student Information System on GitHub Pages. No credit card required.
 
-## Step 1: GitHub par code upload karein
+## Step 1: Upload code to GitHub
 
 ```bash
 git init
@@ -13,25 +13,25 @@ git remote add origin https://github.com/YOUR_USERNAME/student-info-system.git
 git push -u origin main
 ```
 
-## Step 2: GitHub Pages on karein
+## Step 2: Enable GitHub Pages
 
-1. Repo par jaiye: `https://github.com/YOUR_USERNAME/student-info-system`
-2. Settings tab par click karein
-3. Left sidebar mein Pages par click karein
-4. Source mein "Deploy from a branch" select karein
+1. Go to your repo: `https://github.com/YOUR_USERNAME/student-info-system`
+2. Click Settings tab
+3. Click Pages in left sidebar
+4. Under Source, select "Deploy from a branch"
 5. Branch: `main`, Folder: `/ (root)`
-6. Save click karein
+6. Click Save
 
-## Step 3: Live site dekhein
+## Step 3: Visit your live site
 
-1-2 minute baad yeh link kholey:
+Wait 1-2 minutes, then visit:
 `https://YOUR_USERNAME.github.io/student-info-system/`
 
-Green checkmark aa jayega jab site deploy ho jayegi.
+Green checkmark appears when deployed.
 
 ## Notes
 
-- Free hai (public repo ke liye)
-- Credit card nahi chahiye
-- Data localStorage mein save hota hai
-- Custom domain optional hai
+- Free for public repos
+- No credit card needed
+- Data saved in localStorage
+- Custom domain optional
