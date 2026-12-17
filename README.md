@@ -1,26 +1,69 @@
 # Student Information System (SIS)
 
-A simple, database-driven Student Information System built with Python Flask and SQLite, deployed on Render.com (Free Tier) for the Cloud Computing assignment.
+A static Student Information System built with **HTML5, CSS3, Bootstrap 5, and JavaScript**, hosted on **GitHub Pages** (100% free, no credit card required) for the Cloud Computing assignment.
 
-## Features
+## 🚀 Features
 
-- Student Registration & Login
+- Student Registration & Login (simulated)
 - View all students (Read)
 - Add new student (Create)
-- Edit student details (Update)
-- Delete student (Delete)
-- Course & grade management
+- Edit/Delete student (Update/Delete)
+- Course & grade management per student
 - Responsive UI with Bootstrap 5
+- Data stored in browser localStorage (demo)
+- 100% free hosting on GitHub Pages
 
-## Tech Stack
+## 🛠 Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Backend | Python Flask |
-| Database | SQLite |
-| Frontend | HTML5, CSS3, Bootstrap 5 |
-| Cloud Platform | Render.com (Free Tier) |
+| Frontend | HTML5, CSS3, Bootstrap 5, Font Awesome |
+| Logic | Vanilla JavaScript (localStorage) |
+| Hosting | GitHub Pages (Free) |
+| Source Code | GitHub |
 
-## Deploy on Render
+## 📁 Project Structure
 
-See deploy_guide.md for full instructions.
+```
+student-info-system/
+├── index.html              # Dashboard / Home
+├── students.html           # View all students (CRUD)
+├── add-student.html        # Add new student
+├── courses.html            # Courses & grades management
+├── login.html              # Student login (simulated)
+├── register.html           # Student registration (simulated)
+├── css/
+│   └── style.css           # Custom CSS
+├── js/
+│   └── app.js              # Application logic (localStorage CRUD)
+├── README.md
+└── deploy-guide.md         # GitHub Pages deployment guide
+```
+
+## 🌐 Live Demo
+
+Hosted on GitHub Pages: https://muzzammil218.github.io/student-info-system/
+
+## 🏃 Running Locally
+
+Just open any HTML file in your browser:
+
+```bash
+cd student-info-system
+# Open index.html in your browser
+```
+
+Or use a local server:
+
+```bash
+# Python
+python -m http.server 8000
+# Then open: http://localhost:8000
+```
+
+## 📄 Assignment Submission
+
+- **Source Code:** GitHub repository link
+- **Live URL:** GitHub Pages URL (e.g. https://muzzammil218.github.io/student-info-system/)
+- **Screenshots:** GitHub Pages settings + running website
+- **Documentation:** README.md + deploy-guide.md
