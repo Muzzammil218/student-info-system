@@ -14,19 +14,19 @@
             <div class="col-md-8 col-lg-6">
                 <div class="card shadow">
                     <div class="card-header bg-success text-white">
-                        <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Student Registration</h4>
+                        <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Registration</h4>
                     </div>
                     <div class="card-body">
                         <div id="alert-container"></div>
                         <form id="register-form">
                             <div class="row g-3">
                                 <div class="col-12">
-                                    <label class="form-label">Full Name</label>
-                                    <input type="text" name="name" class="form-control" placeholder="Enter full name" required>
+                                    <label class="form-label">Naam</label>
+                                    <input type="text" name="name" class="form-control" placeholder="Poora naam" required>
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label">Email Address</label>
-                                    <input type="email" name="email" class="form-control" placeholder="example@email.com" required>
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" placeholder="abc@email.com" required>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label">Roll Number</label>
@@ -46,13 +46,13 @@
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label">Address</label>
-                                    <textarea name="address" class="form-control" rows="3" placeholder="Enter your address"></textarea>
+                                    <textarea name="address" class="form-control" rows="3" placeholder="Apna address likhein"></textarea>
                                 </div>
                             </div>
                             <button type="submit" class="btn btn-success w-100 mt-3">Register</button>
                         </form>
                         <p class="mt-3 text-center">
-                            Already registered? <a href="login.html">Login here</a>
+                            Pehle se account hai? <a href="login.html">Login karein</a>
                         </p>
                     </div>
                 </div>
@@ -62,7 +62,7 @@
 
     <footer class="bg-dark text-white text-center py-4 mt-5">
         <div class="container">
-            <p class="mb-0">&copy; 2026 Student Information System - Cloud Computing Assignment</p>
+            <p class="mb-0">&copy; 2026 SIS</p>
         </div>
     </footer>
 
@@ -70,14 +70,14 @@
     <script src="js/app.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const form = document.getElementById('register-form');
-            const container = document.getElementById('alert-container');
+            var form = document.getElementById('register-form');
+            var container = document.getElementById('alert-container');
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
 
-                const formData = new FormData(form);
-                const student = {
+                var formData = new FormData(form);
+                var student = {
                     id: Date.now(),
                     name: formData.get('name'),
                     email: formData.get('email'),
@@ -89,13 +89,13 @@
                     created_at: new Date().toISOString()
                 };
 
-                const students = JSON.parse(localStorage.getItem('sis_students') || '[]');
-                const duplicate = students.find(s =>
-                    s.roll_no === student.roll_no || s.email === student.email
-                );
+                var students = JSON.parse(localStorage.getItem('sis_students') || '[]');
+                var duplicate = students.find(function(s) {
+                    return s.roll_no === student.roll_no || s.email === student.email;
+                });
 
                 if (duplicate) {
-                    container.innerHTML = '<div class="alert alert-danger alert-dismissible fade show"><i class="fas fa-exclamation-circle me-2"></i>Email or roll number already exists.<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+                    container.innerHTML = '<div class="alert alert-danger alert-dismissible fade show"><i class="fas fa-exclamation-circle me-2"></i>Email ya roll number pehle se maujood hai.<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
                     return;
                 }
 
@@ -105,8 +105,8 @@
                 sessionStorage.setItem('sis_logged_in', 'true');
                 sessionStorage.setItem('sis_roll_no', student.roll_no);
 
-                container.innerHTML = '<div class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i>Registration successful! Redirecting...<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
-                setTimeout(() => {
+                container.innerHTML = '<div class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i>Registration ho gaya! Redirecting...<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+                setTimeout(function() {
                     window.location.href = 'index.html';
                 }, 1000);
             });

@@ -21,15 +21,12 @@
                         <form id="login-form">
                             <div class="mb-3">
                                 <label class="form-label">Roll Number</label>
-                                <input type="text" name="roll_no" class="form-control" placeholder="Enter your roll number" required>
+                                <input type="text" name="roll_no" class="form-control" placeholder="Apna roll number likhein" required>
                             </div>
                             <button type="submit" class="btn btn-primary w-100">Login</button>
                         </form>
                         <p class="mt-3 text-center">
-                            Don't have an account? <a href="register.html">Register here</a>
-                        </p>
-                        <p class="small text-center text-muted">
-                            <i class="fas fa-info-circle me-1"></i>Demo: Enter any roll number to log in.
+                            Naye hain? <a href="register.html">Register karein</a>
                         </p>
                     </div>
                 </div>
@@ -39,30 +36,30 @@
 
     <footer class="bg-dark text-white text-center py-4 mt-5">
         <div class="container">
-            <p class="mb-0">&copy; 2026 Student Information System - Cloud Computing Assignment</p>
+            <p class="mb-0">&copy; 2026 SIS</p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const form = document.getElementById('login-form');
-            const container = document.getElementById('alert-container');
+            var form = document.getElementById('login-form');
+            var container = document.getElementById('alert-container');
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
-                const rollNo = document.querySelector('input[name="roll_no"]').value.trim();
+                var rollNo = document.querySelector('input[name="roll_no"]').value.trim();
 
                 if (!rollNo) {
-                    container.innerHTML = '<div class="alert alert-danger alert-dismissible fade show"><i class="fas fa-exclamation-circle me-2"></i>Please enter roll number.<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+                    container.innerHTML = '<div class="alert alert-danger alert-dismissible fade show"><i class="fas fa-exclamation-circle me-2"></i>Roll number likhein.<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
                     return;
                 }
 
                 sessionStorage.setItem('sis_logged_in', 'true');
                 sessionStorage.setItem('sis_roll_no', rollNo);
 
-                container.innerHTML = '<div class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i>Login successful! Redirecting...<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
-                setTimeout(() => {
+                container.innerHTML = '<div class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i>Login ho gaya! Redirecting...<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+                setTimeout(function() {
                     window.location.href = 'index.html';
                 }, 800);
             });
