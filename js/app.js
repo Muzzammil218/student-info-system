@@ -1,82 +1,9 @@
 // Student Information System - Static JavaScript
 // Data is stored in browser localStorage for demo purposes
+// No pre-loaded data - starts completely empty
 
-function initSampleData() {
-    const students = JSON.parse(localStorage.getItem('sis_students') || '[]');
-    const courses = JSON.parse(localStorage.getItem('sis_courses') || '[]');
-
-    if (students.length === 0) {
-        const sampleStudents = [
-            {
-                id: 1,
-                name: 'Ahmed Khan',
-                email: 'ahmed@email.com',
-                roll_no: 'BSIT-2023-001',
-                course: 'Computer Science',
-                semester: 'Fall 2023',
-                phone: '+92 300 0000001',
-                address: 'Karachi, Pakistan',
-                created_at: new Date().toISOString()
-            },
-            {
-                id: 2,
-                name: 'Fatima Ali',
-                email: 'fatima@email.com',
-                roll_no: 'BSIT-2023-002',
-                course: 'Information Technology',
-                semester: 'Fall 2023',
-                phone: '+92 300 0000002',
-                address: 'Lahore, Pakistan',
-                created_at: new Date().toISOString()
-            },
-            {
-                id: 3,
-                name: 'Usman Malik',
-                email: 'usman@email.com',
-                roll_no: 'BSIT-2023-003',
-                course: 'Software Engineering',
-                semester: 'Spring 2024',
-                phone: '+92 300 0000003',
-                address: 'Islamabad, Pakistan',
-                created_at: new Date().toISOString()
-            }
-        ];
-        localStorage.setItem('sis_students', JSON.stringify(sampleStudents));
-    }
-
-    if (courses.length === 0) {
-        const sampleCourses = [
-            {
-                id: 1,
-                student_id: 1,
-                student_name: 'Ahmed Khan',
-                course_name: 'Database Systems',
-                grade: 'A',
-                credits: 3
-            },
-            {
-                id: 2,
-                student_id: 2,
-                student_name: 'Fatima Ali',
-                course_name: 'Web Development',
-                grade: 'B+',
-                credits: 3
-            },
-            {
-                id: 3,
-                student_id: 3,
-                student_name: 'Usman Malik',
-                course_name: 'Operating Systems',
-                grade: 'A-',
-                credits: 4
-            }
-        ];
-        localStorage.setItem('sis_courses', JSON.stringify(sampleCourses));
-    }
-}
-
+// Render students table
 function renderStudents() {
-    initSampleData();
     const students = JSON.parse(localStorage.getItem('sis_students') || '[]');
     const tbody = document.getElementById('students-body');
 
@@ -113,8 +40,8 @@ function renderStudents() {
     });
 }
 
+// Render courses table
 function renderCourses() {
-    initSampleData();
     const courses = JSON.parse(localStorage.getItem('sis_courses') || '[]');
     const tbody = document.getElementById('courses-body');
 
@@ -147,6 +74,7 @@ function renderCourses() {
     });
 }
 
+// Populate student select in course modal
 function populateStudentSelect() {
     const select = document.getElementById('course-student-select');
     if (!select) return;
@@ -162,11 +90,13 @@ function populateStudentSelect() {
     });
 }
 
+// Get student roll number by ID
 function getStudentRollNo(studentId) {
     const students = JSON.parse(localStorage.getItem('sis_students') || '[]');
     const student = students.find(s => s.id === studentId);
     return student ? student.roll_no : '-';}
 
+// Update dashboard stats
 function updateStats() {
     const students = JSON.parse(localStorage.getItem('sis_students') || '[]');
     const courses = JSON.parse(localStorage.getItem('sis_courses') || '[]');
@@ -178,6 +108,7 @@ function updateStats() {
     if (statCourses) statCourses.textContent = courses.length;
 }
 
+// Delete student
 window.deleteStudent = function(id) {
     if (!confirm('Are you sure you want to delete this student?')) return;
 
@@ -194,6 +125,7 @@ window.deleteStudent = function(id) {
     updateStats();
 };
 
+// Edit student (placeholder)
 window.editStudent = function(id) {
     const students = JSON.parse(localStorage.getItem('sis_students') || '[]');
     const student = students.find(s => s.id === id);
@@ -202,6 +134,7 @@ window.editStudent = function(id) {
     }
 };
 
+// Delete course
 window.deleteCourse = function(id) {
     if (!confirm('Delete this course record?')) return;
 
