@@ -5,8 +5,6 @@ A simple Student Information System built with HTML, CSS, Bootstrap, and JavaScr
 ![License](https://img.shields.io/badge/license-Unspecified-blue)
 ![Status](https://img.shields.io/badge/status-Active-brightgreen)
 
-**Live Demo**: [https://yourusername.github.io/student-info-system](https://yourusername.github.io/student-info-system)
-
 ## Features
 
 - Student registration and roll-number lookup login (demo only)
