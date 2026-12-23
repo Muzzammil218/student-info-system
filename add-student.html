@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - SIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>SIS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="students.html"><i class="fas fa-users me-1"></i>Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html"><i class="fas fa-book me-1"></i>Courses</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-light" href="login.html"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0" id="form-title"><i class="fas fa-user-plus me-2"></i>Add New Student</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="alert-container"></div>
+                        <form id="student-form">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" name="name" class="form-control" placeholder="Enter full name" maxlength="100" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" name="email" class="form-control" placeholder="abc@email.com" maxlength="254" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Roll Number</label>
+                                    <input type="text" name="roll_no" class="form-control" placeholder="e.g. BSIT-2023-001" maxlength="30" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Course</label>
+                                    <input type="text" name="course" class="form-control" placeholder="e.g. Computer Science">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Semester</label>
+                                    <input type="text" name="semester" class="form-control" placeholder="e.g. Fall 2026">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" name="phone" class="form-control" placeholder="+92 300 0000000">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Address</label>
+                                    <textarea name="address" class="form-control" rows="3" placeholder="Enter your address"></textarea>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary flex-fill">
+                                    <i class="fas fa-save me-2"></i>Save
+                                </button>
+                                <a href="students.html" class="btn btn-outline-secondary flex-fill">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 SIS</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var form = document.getElementById('student-form');
+            var container = document.getElementById('alert-container');
+            var params = new URLSearchParams(window.location.search);
+            var editId = params.get('id');
+            var existingStudents = getStoredList('sis_students');
+            var existingStudent = existingStudents.find(function(item) { return String(item.id) === String(editId); });
+            var title = document.getElementById('form-title');
+            var submitButton = form.querySelector('button[type="submit"]');
+
+            if (editId && !existingStudent) {
+                container.innerHTML = '<div class="alert alert-danger">Student record was not found. <a href="students.html" class="alert-link">Return to students</a>.</div>';
+                form.hidden = true;
+                return;
+            }
+            if (existingStudent) {
+                title.innerHTML = '<i class="fas fa-user-edit me-2"></i>Edit Student';
+                submitButton.innerHTML = '<i class="fas fa-save me-2"></i>Update Student';
+                ['name', 'email', 'roll_no', 'course', 'semester', 'phone', 'address'].forEach(function(field) {
+                    form.elements[field].value = existingStudent[field] || '';
+                });
+            }
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                var formData = new FormData(form);
+                var student = {
+                    id: existingStudent ? existingStudent.id : Date.now(),
+                    name: String(formData.get('name')).trim(),
+                    email: String(formData.get('email')).trim().toLowerCase(),
+                    roll_no: String(formData.get('roll_no')).trim(),
+                    course: String(formData.get('course')).trim(),
+                    semester: String(formData.get('semester')).trim(),
+                    phone: String(formData.get('phone')).trim(),
+                    address: String(formData.get('address')).trim(),
+                    created_at: existingStudent ? existingStudent.created_at : new Date().toISOString()
+                };
+
+                var students = getStoredList('sis_students');
+                var duplicate = students.find(function(s) {
+                    return String(s.id) !== String(student.id) && (String(s.roll_no).toLowerCase() === student.roll_no.toLowerCase() || String(s.email).toLowerCase() === student.email);
+                });
+
+                if (duplicate) {
+                    container.innerHTML = '<div class="alert alert-danger" role="alert"><i class="fas fa-exclamation-circle me-2"></i>Email address or roll number already exists.</div>';
+                    return;
+                }
+
+                if (existingStudent) {
+                    students = students.map(function(item) { return String(item.id) === String(student.id) ? student : item; });
+                } else {
+                    students.push(student);
+                }
+                localStorage.setItem('sis_students', JSON.stringify(students));
+
+                window.location.href = 'students.html';
+            });
+        });
+    </script>
+</body>
+</html>
